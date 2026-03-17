@@ -1,26 +1,220 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================
+   ANIMACIONES PARA PET AVATARS FANTASY
+   ========================================== */
+
+/* Animación de respiración sutil (idle) */
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.02); }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+  transform-origin: center bottom;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Animación de cola meneando (perro feliz) */
+@keyframes wag {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
 }
 
+.animate-wag {
+  animation: wag 0.3s ease-in-out infinite;
+}
+
+/* Animación de cola de gato */
+@keyframes tailSwish {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  75% { transform: rotate(-5deg); }
+}
+
+.animate-tail-swish {
+  animation: tailSwish 2s ease-in-out infinite;
+  transform-origin: 150px 150px;
+}
+
+/* Animación de orejas de conejo */
+@keyframes earTwitch {
+  0%, 90%, 100% { transform: rotate(-10deg); }
+  95% { transform: rotate(-5deg); }
+}
+
+.animate-ear-twitch {
+  animation: earTwitch 3s ease-in-out infinite;
+}
+
+/* Animación de nariz de conejo */
+@keyframes noseTwitch {
+  0%, 80%, 100% { transform: scale(1); }
+  85%, 95% { transform: scale(1.1); }
+  90% { transform: scale(0.95); }
+}
+
+.animate-nose-twitch {
+  animation: noseTwitch 2s ease-in-out infinite;
+}
+
+/* Animación de mejillas de hámster */
+@keyframes cheekPuff {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.animate-cheek-puff {
+  animation: cheekPuff 2s ease-in-out infinite;
+}
+
+/* Animación de alas de pájaro */
+@keyframes wingFlap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-15deg); }
+}
+
+.animate-wing-flap {
+  animation: wingFlap 0.5s ease-in-out infinite;
+}
+
+@keyframes wingFlapReverse {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+}
+
+.animate-wing-flap-reverse {
+  animation: wingFlapReverse 0.5s ease-in-out infinite;
+}
+
+/* Animación de cola de pájaro abriéndose */
+@keyframes tailFan {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.2); }
+}
+
+.animate-tail-fan {
+  animation: tailFan 1s ease-in-out infinite;
+}
+
+/* Sparkle/Brillo */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* Pulse lento para auras mágicas */
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 3s ease-in-out infinite;
+}
+
+/* Float para elementos decorativos */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float {
+  animation: float 2s ease-in-out infinite;
+}
+
+/* ==========================================
+   ANIMACIÓN AL COMPLETAR HÁBITO
+   ========================================== */
+
+@keyframes complete {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.15) translateY(-10px); }
+  40% { transform: scale(1.1) translateY(-8px); }
+  60% { transform: scale(1.05) translateY(-3px); }
+  80% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.animate-complete {
+  animation: complete 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Partículas de brillo */
+@keyframes particle1 {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-30px, -40px) scale(0); }
+}
+
+@keyframes particle2 {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(30px, -40px) scale(0); }
+}
+
+@keyframes particle3 {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-20px, -30px) scale(0); }
+}
+
+@keyframes particle4 {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(20px, -30px) scale(0); }
+}
+
+.animate-particle-1 {
+  animation: particle1 0.6s ease-out forwards;
+}
+
+.animate-particle-2 {
+  animation: particle2 0.6s ease-out forwards;
+  animation-delay: 0.1s;
+}
+
+.animate-particle-3 {
+  animation: particle3 0.6s ease-out forwards;
+  animation-delay: 0.05s;
+}
+
+.animate-particle-4 {
+  animation: particle4 0.6s ease-out forwards;
+  animation-delay: 0.15s;
+}
+
+/* ==========================================
+   MODAL LEVEL UP
+   ========================================== */
+
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================
+   UTILIDADES GENERALES
+   ========================================== */
+
+/* Prevenir pull-to-refresh en móvil */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overscroll-behavior: none;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Safe area para navegación inferior */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
 }
